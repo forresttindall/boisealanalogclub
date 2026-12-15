@@ -1,8 +1,8 @@
 export const EVENTS_PAGE_HASH = '#events'
 
 export const currentEventFlyer = {
-  imagePath: '/Images/BAC AUG 2026.png',
-  imageAlt: 'Boise Analog Club August 2026 flyer',
+  imagePath: '/Images/BAC JAN 2027.png',
+  imageAlt: 'Boise Analog Club Club Night flyer, January 22, 2027 at 9PM, Space Banana',
   emailSubject: 'Boise Analog Club / Latest update',
   emailHeadline: 'The newest Boise Analog Club flyer is live.',
   emailBody:
