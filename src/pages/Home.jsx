@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import NewsletterBlock from '../components/NewsletterBlock'
+import { currentEventFlyer } from '../../shared/eventFlyer'
 
 const initiatives = [
   {
@@ -41,55 +42,71 @@ function Home({ navigateTo }) {
   return (
     <div className="page home-page">
       <motion.section
-        className="section-panel hero-panel"
+        className="hero"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55 }}
       >
-        <div className="section-kicker">Boise / Film / Community</div>
-        <div className="hero-grid">
+        <img
+          src="/Images/IMG_3141.JPG"
+          alt="Boise Analog Club members gathered for a photo walk"
+          className="hero-bg"
+        />
+        <div className="hero-shade" aria-hidden="true" />
+
+        <div className="hero-top">
+          <span className="section-index">01</span>
+          <span className="hero-kicker">Boise / Film / Community</span>
+        </div>
+
+        <div className="hero-bottom">
           <div className="hero-copy">
-            <div className="section-index">01</div>
             <h1 className="hero-title">
               <span>Boise</span>
               <span>Analog</span>
               <span>Club</span>
             </h1>
             <p className="hero-text">
-              A film photography club built around wandering,
-              looking longer, and making physical images together.
+              A film photography club built around wandering, looking longer,
+              and making physical images together.
             </p>
-          </div>
-
-          <div className="hero-side">
-            <div className="info-block">
-              <p className="mono-label">Current Position</p>
-              <p>
-                A club for people who care about film, printed matter, process,
-                and the social side of photography in Boise.
-              </p>
-            </div>
-
             <div className="hero-actions">
               <button className="primary-button" onClick={() => navigateTo('events')}>
                 See Events
                 <ArrowUpRight size={16} />
               </button>
-              <button className="ghost-button" onClick={() => navigateTo('about')}>
+              <button className="ghost-button hero-ghost" onClick={() => navigateTo('about')}>
                 Read the Club Ethos
               </button>
             </div>
           </div>
-        </div>
 
-        <div className="hero-media-grid">
-          <figure className="media-card media-card-large">
-            <img
-              src="/Images/IMG_3141.JPG"
-              alt="Boise Analog Club gathering"
-              className="hero-media-image"
-            />
-          </figure>
+          <button
+            type="button"
+            className="hero-event"
+            onClick={() => navigateTo('events')}
+            aria-label={`Next event: ${currentEventFlyer.eventTitle}, ${currentEventFlyer.eventDate}, ${currentEventFlyer.eventLocation}`}
+          >
+            <img src={currentEventFlyer.imagePath} alt="" className="hero-event-flyer" />
+            <span className="hero-event-text">
+              <span className="hero-event-label">Next event</span>
+              <span className="hero-event-title">{currentEventFlyer.eventTitle}</span>
+              <span className="hero-event-meta">{currentEventFlyer.eventDate}</span>
+              <span className="hero-event-meta">{currentEventFlyer.eventLocation}</span>
+            </span>
+            <ArrowUpRight size={18} className="hero-event-arrow" />
+          </button>
+        </div>
+      </motion.section>
+
+      <motion.section
+        className="section-panel"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.55 }}
+      >
+        <div className="intro-grid">
           <div className="media-card media-card-text">
             <p className="mono-label">Why analog still matters</p>
             <p className="media-card-statement">
@@ -98,7 +115,9 @@ function Home({ navigateTo }) {
             <p className="media-card-copy">
               We built this club to create space for that slower rhythm:
               shooting, talking, trading notes, and making images that feel
-              lived in rather than disposable.
+              lived in rather than disposable. A club for people who care about
+              film, printed matter, process, and the social side of photography
+              in Boise.
             </p>
           </div>
           <figure className="media-card">

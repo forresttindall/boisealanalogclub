@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import Home from './pages/Home'
@@ -27,6 +27,25 @@ function App() {
   const [currentPage, setCurrentPage] = useState(() => getPageFromHash(pages))
   const [isNavOpen, setIsNavOpen] = useState(false)
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false)
+  const headerRef = useRef(null)
+
+  useEffect(() => {
+    const header = headerRef.current
+    if (!header || typeof ResizeObserver === 'undefined') {
+      return undefined
+    }
+
+    const root = document.documentElement
+    const observer = new ResizeObserver(([entry]) => {
+      // Closed-nav height only, so opening the mobile menu doesn't resize the hero.
+      if (!header.querySelector('.primary-nav.open')) {
+        root.style.setProperty('--header-h', `${entry.target.offsetHeight}px`)
+      }
+    })
+
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [])
 
   const navPages = Object.entries(pages).filter(([pageId]) => pageId !== 'home')
 
@@ -58,7 +77,7 @@ function App() {
 
   return (
     <div className="app-shell">
-      <header className="site-header">
+      <header className="site-header" ref={headerRef}>
         <div className="site-header-inner">
           <button className="brand-lockup" onClick={() => navigateTo('home')}>
             <img src="/Images/ANALOG NEW.png" alt="Boise Analog Club logo" className="brand-logo" />
